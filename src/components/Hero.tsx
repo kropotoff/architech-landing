@@ -4,8 +4,8 @@ import InstagramIcon from '@mui/icons-material/Instagram';
 import SoundcloudIcon from '@mui/icons-material/CloudQueue';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import YouTubeIcon from '@mui/icons-material/YouTube';
-import logo from '../assets/architech_logo.png';
-import profile2 from '../assets/profile2.jpg';
+import logo from '../assets/architech_logo.webp';
+import profile2 from '../assets/profile2.webp';
 import BookingModal from './BookingModal';
 
 const socialLinks: { label: string; url: string; icon: ReactElement }[] = [

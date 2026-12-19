@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 // Same asset as the hero logo, so the handoff at the end is seamless
-import logo from '../assets/architech_logo.png';
+import logo from '../assets/architech_logo.webp';
 
 const MIN_HOLD_MS = 1400; // how long the big logo stays centred at minimum
 const MAX_HOLD_MS = 3200; // never block the page longer than this

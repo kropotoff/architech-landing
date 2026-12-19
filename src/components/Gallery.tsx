@@ -39,7 +39,7 @@ type MediaItem = VideoItem | PhotoItem;
 const videos: VideoItem[] = [
   { type: 'youtube', id: '2VotfvF9yZ8', title: 'Stone · Tribal Techno', place: 'BawiŁąka, Bieszczady, Poland · Elevator Music' },
   { type: 'youtube', id: 'XzpRCkr2HHs', title: 'Deep House', place: 'Skowronkowy Jarzmin, Poland · Elevator Music' },
-  { type: 'vimeo', id: '1098844722', title: 'Friday Night Pizza Party', place: 'FridayHappyness', thumb: fridayHappynessThumb },
+  { type: 'vimeo', id: '1098844722', title: 'Friday Night Pizza Party', place: 'FridayHappyness, Portugal', thumb: fridayHappynessThumb },
   { type: 'vimeo', id: '1124918177', title: 'The Undercommons Vol. 3', place: 'Micro Music, LX Factory, Lisbon · Elevator Music', thumb: micromusicThumb },
   { type: 'youtube', id: 'YUPzqaKMB9g', title: 'Tech House', place: 'Fábrica Braço de Prata, Lisbon · Elevator Music' },
 ];

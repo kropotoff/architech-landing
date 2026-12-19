@@ -10,6 +10,7 @@ generated:
 # Log
 
 ## 2026-12-19
+- Removed the "Played at" list (redundant with the bio); Friday Night Pizza Party caption now "FridayHappyness, Portugal"; `llms.txt` groups venues under Portugal.
 - SEO phases 3–5: `robots.txt`, `sitemap.xml`, `llms.txt`, canonical; title, description, h1 label, h2 section titles, JSON-LD `Person`; alt text; video captions with cities; "Played at" list under the bio; footer with Lisbon. Genres chosen by Andrei: deep house, downtempo, techno.
 - `npm audit fix` (two passes): 18 known vulnerabilities → 0, all in build tools (Vite 6.3.5 → 6.4.6, Rollup, PostCSS, ESLint deps); lockfile only. `main.tsx` hydrates only when `#root` has pre-rendered HTML, else renders from scratch (dev server, or a build without the pre-render step).
 - SEO phase 2: the build pre-renders the page (`src/entry-server.tsx`, `scripts/prerender.mjs`, MUI styles via `@emotion/server`) and the client hydrates; intro overlay works from the first paint (CSS fade, hold timed from page load), no-JS fallback styles; fonts self-hosted in `public/fonts`; image fetch priorities. Checked with JS off, slow 4G and for hydration errors.

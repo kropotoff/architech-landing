@@ -70,7 +70,7 @@ Legend: V = visitors see it, I = invisible to visitors.
 ### Phase 5: content (needs Andrei)
 - [ ] V: chosen genre words woven into the landing text and bio
 - [x] V: video captions with venue and city (Friday Night Pizza Party place still unknown)
-- [x] V: "Played at" list under the bio (Lisbon / Poland); upcoming gigs and `MusicEvent` data once there are dates
+- [x] V: past venues stay in the bio and video captions only (a separate "Played at" list was tried and dropped as redundant); upcoming gigs and `MusicEvent` data once there are dates
 - [ ] V: booking line (clubs, festivals, private events in Lisbon and Portugal)
 - [ ] V: optional press kit section on the page instead of only the Drive link
 - [x] I: `llms.txt` summary for AI tools
@@ -93,6 +93,7 @@ Legend: V = visitors see it, I = invisible to visitors.
 
 ## Tried and rejected
 - Intro logo fade gated on React's `onLoad` (`is-loaded` class) — with pre-rendering the overlay shows from the first paint, so visitors saw a black screen until JS loaded; replaced by a pure CSS fade
+- "Played at" venue list under the bio — repeated the venues the bio and captions already name (Andrei, 2026-12-19); Friday Night Pizza Party is in Portugal, not Lisbon
 - Intro hold timers counted from hydration — doubled the wait on slow connections; now counted from page load
 
 ## Decisions

@@ -9,7 +9,7 @@ generated:
 
 # SEO fixes
 
-**State:** active · **Next step:** Andrei reviews phase 2, confirms the Cloudflare build command (open questions); then phase 3 crawl basics
+**State:** active · **Next step:** Andrei QA on localhost:4173, then approve the push of `feat/ak/seo-fixes`
 
 ## Goal
 architech.pt ranks for "ArchiTech DJ Lisbon" and the artist's genres in Lisbon, and crawlers (Google, Bing, AI search) can read the whole page.
@@ -52,28 +52,28 @@ Legend: V = visitors see it, I = invisible to visitors.
 - [x] Check: JS off shows the full page (same 1,647 characters as hydrated); no console or hydration errors; no Google font requests; slow 4G cold load (gzip, HTTP/1.1 locally): page revealed at 8 s vs 12 s live, intro logo visible from ~4–6 s vs black screen live
 
 ### Phase 3: crawl basics
-- [ ] I: `public/robots.txt` with the sitemap line
-- [ ] I: `public/sitemap.xml`
-- [ ] I: `<link rel="canonical" href="https://architech.pt/">`
+- [x] I: `public/robots.txt` (all crawlers, AI included) with the sitemap line
+- [x] I: `public/sitemap.xml`
+- [x] I: `<link rel="canonical" href="https://architech.pt/">`
 - [ ] I: `404.html` so unknown paths return 404
 - [ ] I: 301 `www.architech.pt` → `architech.pt` (Cloudflare redirect rule, Andrei in the dashboard)
 
 ### Phase 4: search signals
-- [ ] V: title with DJ, Lisbon and the chosen genres
-- [ ] V: meta description and Open Graph text with the chosen genres
-- [ ] V: one h1 naming ArchiTech, DJ, Lisbon
-- [ ] I: section titles as h2 (same look)
-- [ ] I: JSON-LD `Person` with `sameAs` (Instagram, SoundCloud, YouTube, RA, Elevator Music), `memberOf` Elevator Music, `homeLocation` Lisbon
-- [ ] I: descriptive alt text on photos and video thumbnails
-- [ ] V: footer with "Lisbon, Portugal" and the booking contact
+- [x] V: title "ArchiTech — Deep House, Downtempo & Techno DJ in Lisbon" (55 chars)
+- [x] V: meta description and Open Graph description with the genres (og:title kept short)
+- [x] V: h1 "ArchiTech · DJ · Lisbon" as a small label above the landing text
+- [x] I: section titles as h2 (same look)
+- [x] I: JSON-LD `Person` with `sameAs` (RA, Instagram, SoundCloud, YouTube @ElevatorMusicPT), `memberOf` Elevator Music, `homeLocation` Lisbon, genres
+- [x] I: descriptive alt text on photos, hero and video thumbnails
+- [x] V: footer with "Lisbon, Portugal" (no Book link: the booking modal lives in Hero)
 
 ### Phase 5: content (needs Andrei)
 - [ ] V: chosen genre words woven into the landing text and bio
-- [ ] V: video titles with venue and city
-- [ ] V: gigs section (upcoming plus past venues) and I: `MusicEvent` data for upcoming gigs
+- [x] V: video captions with venue and city (Friday Night Pizza Party place still unknown)
+- [x] V: "Played at" list under the bio (Lisbon / Poland); upcoming gigs and `MusicEvent` data once there are dates
 - [ ] V: booking line (clubs, festivals, private events in Lisbon and Portugal)
 - [ ] V: optional press kit section on the page instead of only the Drive link
-- [ ] I: optional `llms.txt` summary for AI tools
+- [x] I: `llms.txt` summary for AI tools
 
 ### Phase 6: performance extras
 - [ ] I: trim the 671 KB JS bundle (check `react-phone-number-input`, lazy-load the booking modal and Vimeo player)

@@ -1,8 +1,18 @@
 import { Box, Typography } from '@mui/material';
 
+// Venue names as crawlable text; add gigs without a video here too
+const playedAt = [
+  {
+    region: 'Lisbon',
+    venues: ['Village Underground', 'Goa Lisboa', 'Friday Night Pizza Party', 'Micro Music, LX Factory', 'Fábrica Braço de Prata'],
+  },
+  { region: 'Poland', venues: ['Skowronkowy Jarzmin', 'BawiŁąka, Bieszczady'] },
+];
+
 const AboutSection = () => (
   <Box id="about">
     <Typography
+      component="h2"
       gutterBottom
       mt={4}
       sx={{
@@ -30,6 +40,16 @@ const AboutSection = () => (
       <br /><br />
       Immersion.
     </div>
+
+    <h3 className="page-title">Played at</h3>
+    <dl className="played-at">
+      {playedAt.map(({ region, venues }) => (
+        <div key={region} className="played-at-row">
+          <dt>{region}</dt>
+          <dd>{venues.join(' · ')}</dd>
+        </div>
+      ))}
+    </dl>
   </Box>
 );
 

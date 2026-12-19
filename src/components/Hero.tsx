@@ -21,12 +21,12 @@ const Hero = () => {
   return (
     <Box textAlign="center" sx={{ mb: 5 }}>
       <div className="hero-card">
-        <img src={profile2} alt="Architech portrait" className="hero-image" fetchPriority="high" />
+        <img src={profile2} alt="ArchiTech, DJ in Lisbon, under neon lights" className="hero-image" fetchPriority="high" />
         <span className="hero-overlay-gradient" />
         <span className="hero-overlay-vignette" />
         <span className="hero-top-glass" />
         <span className="hero-logo-mask" />
-        <img src={logo} alt="Architech logo" className="hero-logo-overlay" fetchPriority="high" />
+        <img src={logo} alt="ArchiTech DJ logo" className="hero-logo-overlay" fetchPriority="high" />
       </div>
 
       <Box className="hero-socials" display="flex" justifyContent="center" alignItems="center" gap={2} mt={3}>

@@ -37,22 +37,22 @@ type MediaItem = VideoItem | PhotoItem;
 // To add a YouTube video, paste only the id — the part after /embed/ or youtu.be/
 // (drop any ?si=... share-tracking suffix). The first entry is the featured one.
 const videos: VideoItem[] = [
-  { type: 'youtube', id: '2VotfvF9yZ8', title: 'Stone · Tribal Techno', place: 'BawiŁąka, Bieszczady · Elevator Music' },
-  { type: 'youtube', id: 'XzpRCkr2HHs', title: 'Deep House', place: 'Skowronkowy Jarzmin · Elevator Music' },
+  { type: 'youtube', id: '2VotfvF9yZ8', title: 'Stone · Tribal Techno', place: 'BawiŁąka, Bieszczady, Poland · Elevator Music' },
+  { type: 'youtube', id: 'XzpRCkr2HHs', title: 'Deep House', place: 'Skowronkowy Jarzmin, Poland · Elevator Music' },
   { type: 'vimeo', id: '1098844722', title: 'Friday Night Pizza Party', place: 'FridayHappyness', thumb: fridayHappynessThumb },
-  { type: 'vimeo', id: '1124918177', title: 'The Undercommons Vol. 3', place: 'LX Factory · Elevator Music', thumb: micromusicThumb },
-  { type: 'youtube', id: 'YUPzqaKMB9g', title: 'Tech House', place: 'Fábrica Braço de Prata · Elevator Music' },
+  { type: 'vimeo', id: '1124918177', title: 'The Undercommons Vol. 3', place: 'Micro Music, LX Factory, Lisbon · Elevator Music', thumb: micromusicThumb },
+  { type: 'youtube', id: 'YUPzqaKMB9g', title: 'Tech House', place: 'Fábrica Braço de Prata, Lisbon · Elevator Music' },
 ];
 
 // Order matters for the bento grid — see .photo-grid in App.css
 const photos: PhotoItem[] = [
-  { type: 'image', src: feels, alt: 'Crowd at an Architech set', layout: 'big' },
-  { type: 'image', src: dancing, alt: 'Dancing', layout: 'tall' },
-  { type: 'image', src: blackAndWhite, alt: 'Black and white portrait', layout: 'tall' },
-  { type: 'image', src: architechPlaying, alt: 'Architech playing', layout: 'big' },
-  { type: 'image', src: lineup, alt: 'Lineup poster' },
-  { type: 'image', src: arcaneFlyer, alt: 'Arcane flyer', layout: 'big-mobile' },
-  { type: 'image', src: architechPicture, alt: 'Architech portrait' },
+  { type: 'image', src: feels, alt: 'ArchiTech playing to the crowd at Micro Music, LX Factory, Lisbon', layout: 'big' },
+  { type: 'image', src: dancing, alt: 'ArchiTech on the dancefloor under red light', layout: 'tall' },
+  { type: 'image', src: blackAndWhite, alt: 'Black and white photo of ArchiTech mixing at the decks', layout: 'tall' },
+  { type: 'image', src: architechPlaying, alt: 'ArchiTech with headphones during a set, lit in pink and blue', layout: 'big' },
+  { type: 'image', src: lineup, alt: 'Temple Stage chalkboard lineup: Melina Blanco, ArchiTech, Barbo' },
+  { type: 'image', src: arcaneFlyer, alt: 'Flyer for Elevator Music, Colada Collective, Secret Garden LX and Oku Tribe with ArchiTech, Sintra, 26 October 2024', layout: 'big-mobile' },
+  { type: 'image', src: architechPicture, alt: 'ArchiTech mixing outdoors under blue light' },
 ];
 
 const media: MediaItem[] = [...videos, ...photos];
@@ -121,7 +121,7 @@ const VideoTile = ({ item, featured, onOpen }: { item: VideoItem; featured?: boo
     >
       <img
         src={item.thumb ?? youtubeThumb(item.id)}
-        alt=""
+        alt={`ArchiTech — ${item.title}, ${item.place}`}
         className="gallery-image video-tile-thumb"
         fetchPriority="low"
         onError={(e) => {
@@ -190,6 +190,7 @@ const Gallery = () => {
     <div>
       <div id="gallery">
         <Typography
+          component="h2"
           gutterBottom
           mt={4}
           sx={{

@@ -3,6 +3,7 @@ import { Box, Typography } from '@mui/material';
 const SoundcloudSection = () => (
   <Box id="music">
     <Typography
+      component="h2"
       gutterBottom
       sx={{
         fontFamily: "'Bebas Neue', sans-serif",
@@ -20,6 +21,7 @@ const SoundcloudSection = () => (
       <iframe
         width="100%"
         height="166"
+        title="ArchiTech on SoundCloud"
         scrolling="no"
         frameBorder="no"
         allow="autoplay"

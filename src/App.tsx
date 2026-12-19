@@ -43,7 +43,7 @@ function App() {
         textTransform: 'uppercase',
         textAlign: 'center',
       }}>
-        ARCHITECH — ALL RIGHTS RESERVED
+        ARCHITECH · LISBON, PORTUGAL — ALL RIGHTS RESERVED
       </Box>
     </Container>
   );

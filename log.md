@@ -10,6 +10,7 @@ generated:
 # Log
 
 ## 2026-12-19
+- Visible Resident Advisor link (ra.co/dj/architech) in the hero icon row as an "RA" text button, between SoundCloud and YouTube.
 - Removed the "Played at" list (redundant with the bio); `llms.txt` groups venues under Portugal. Friday Night Pizza Party caption briefly changed to "FridayHappyness, Portugal", then put back to "FridayHappyness" at Andrei's request.
 - SEO phases 3–5: `robots.txt`, `sitemap.xml`, `llms.txt`, canonical; title, description, h1 label, h2 section titles, JSON-LD `Person`; alt text; video captions with cities; "Played at" list under the bio; footer with Lisbon. Genres chosen by Andrei: deep house, downtempo, techno.
 - `npm audit fix` (two passes): 18 known vulnerabilities → 0, all in build tools (Vite 6.3.5 → 6.4.6, Rollup, PostCSS, ESLint deps); lockfile only. `main.tsx` hydrates only when `#root` has pre-rendered HTML, else renders from scratch (dev server, or a build without the pre-render step).

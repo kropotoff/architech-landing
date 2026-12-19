@@ -11,6 +11,8 @@ import BookingModal from './BookingModal';
 const socialLinks: { label: string; url: string; icon: ReactElement }[] = [
   { label: 'Instagram', url: 'https://www.instagram.com/architech.pt', icon: <InstagramIcon /> },
   { label: 'SoundCloud', url: 'https://soundcloud.com/andrei-kropotoff', icon: <SoundcloudIcon /> },
+  // RA's own mark is just the letters, so text reads as RA and matches the outline icons
+  { label: 'Resident Advisor', url: 'https://ra.co/dj/architech', icon: <span className="ra-icon" aria-hidden="true">RA</span> },
   { label: 'Elevator Music', url: 'https://www.youtube.com/@ElevatorMusicPT', icon: <YouTubeIcon /> },
   { label: 'WhatsApp', url: `https://wa.me/${import.meta.env.VITE_WHATSAPP_NUMBER}`, icon: <WhatsAppIcon /> },
 ];

@@ -774,6 +774,20 @@ body.intro-active .hero-logo-overlay {
   transition: color 0.2s, border-color 0.2s, background 0.2s !important;
 }
 
+/* "RA" text in place of an icon, sized to the 24px MUI icons beside it */
+.ra-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
 .social-btn:hover {
   background: var(--color-accent-dim) !important;
   color: var(--color-text-primary) !important;

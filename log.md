@@ -10,6 +10,7 @@ generated:
 # Log
 
 ## 2026-12-19
+- Elevator Music card: dropped the "The collective · Co-founder" label (redundant); text now "An electronic music & art collective in Lisbon…", same wording in `llms.txt`.
 - Elevator Music highlight: "Elevator Music" in the bio links to elevatormusic.pt, and a card after The Journey (`ElevatorMusicCard.tsx`, image from Elevator Music's link-preview image) links there too. elevatormusic.pt is still behind its pre-launch password gate (401); Andrei chose to link now, so both links work once the gate is dropped.
 - Visible Resident Advisor link (ra.co/dj/architech) in the hero icon row as an "RA" text button, between SoundCloud and YouTube.
 - Removed the "Played at" list (redundant with the bio); `llms.txt` groups venues under Portugal. Friday Night Pizza Party caption briefly changed to "FridayHappyness, Portugal", then put back to "FridayHappyness" at Andrei's request.

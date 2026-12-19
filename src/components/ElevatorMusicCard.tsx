@@ -12,10 +12,9 @@ const ElevatorMusicCard = () => (
       fetchPriority="low"
     />
     <span className="em-card-body">
-      <span className="em-card-label">The collective · Co-founder</span>
       <span className="em-card-title">Elevator Music</span>
       <span className="em-card-text">
-        An electronic music art collective in Lisbon. Small circle. Deep sound. Artistic freedom. True connection.
+        An electronic music &amp; art collective in Lisbon. Small circle. Deep sound. Artistic freedom. True connection.
       </span>
       <span className="em-card-cta">Visit elevatormusic.pt →</span>
     </span>

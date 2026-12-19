@@ -69,7 +69,7 @@ Legend: V = visitors see it, I = invisible to visitors.
 
 ### Phase 5: content (needs Andrei)
 - [ ] V: chosen genre words woven into the landing text and bio
-- [x] V: video captions with venue and city (Friday Night Pizza Party place still unknown)
+- [x] V: video captions with venue and city or country (Friday Night Pizza Party: Portugal)
 - [x] V: past venues stay in the bio and video captions only (a separate "Played at" list was tried and dropped as redundant); upcoming gigs and `MusicEvent` data once there are dates
 - [ ] V: booking line (clubs, festivals, private events in Lisbon and Portugal)
 - [ ] V: optional press kit section on the page instead of only the Drive link

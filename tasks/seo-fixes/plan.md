@@ -71,6 +71,7 @@ Legend: V = visitors see it, I = invisible to visitors.
 - [ ] V: chosen genre words woven into the landing text and bio
 - [x] V: video captions with venue and city or country (Friday Night Pizza Party keeps "FridayHappyness" as is, Andrei's call)
 - [x] V: past venues stay in the bio and video captions only (a separate "Played at" list was tried and dropped as redundant); upcoming gigs and `MusicEvent` data once there are dates
+- [x] V: Elevator Music highlight: bio link and card to elevatormusic.pt (site still password-gated, 401, until Andrei launches it; links go live then)
 - [ ] V: booking line (clubs, festivals, private events in Lisbon and Portugal)
 - [ ] V: optional press kit section on the page instead of only the Drive link
 - [x] I: `llms.txt` summary for AI tools

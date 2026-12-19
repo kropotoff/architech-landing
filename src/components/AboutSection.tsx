@@ -17,7 +17,8 @@ const AboutSection = () => (
       The Journey
     </Typography>
     <div className="about-text">
-      ArchiTech is a Lisbon-based DJ and co-founder of Elevator Music, a collective dedicated to the art of the electronic music experience.
+      ArchiTech is a Lisbon-based DJ and co-founder of{' '}
+      <a href="https://elevatormusic.pt/" target="_blank" rel="noopener">Elevator Music</a>, a collective dedicated to the art of the electronic music experience.
       <br /><br />
       Born in South America, raised between Europe and the African coast, and trained as a percussionist at conservatory, he has had rhythm shape his musical language from the beginning. Years behind drums and instruments eventually evolved into DJing, where that same rhythmic intuition drives his sets.
       <br /><br />

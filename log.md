@@ -10,6 +10,7 @@ generated:
 # Log
 
 ## 2026-12-19
+- WhatsApp button gets its wa.me link only after hydration (Hero.tsx), so the phone number isn't in the pre-rendered HTML (Andrei's call). It's still in the JS bundle, as before pre-rendering.
 - Elevator Music card: dropped the "The collective · Co-founder" label (redundant); text now "An electronic music & art collective in Lisbon…", same wording in `llms.txt`.
 - Elevator Music highlight: "Elevator Music" in the bio links to elevatormusic.pt, and a card after The Journey (`ElevatorMusicCard.tsx`, image from Elevator Music's link-preview image) links there too. elevatormusic.pt is still behind its pre-launch password gate (401); Andrei chose to link now, so both links work once the gate is dropped.
 - Visible Resident Advisor link (ra.co/dj/architech) in the hero icon row as an "RA" text button, between SoundCloud and YouTube.

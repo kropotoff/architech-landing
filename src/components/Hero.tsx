@@ -1,4 +1,4 @@
-import { useState, type ReactElement } from 'react';
+import { useEffect, useState, type ReactElement } from 'react';
 import { Box, Button, IconButton, Tooltip } from '@mui/material';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import SoundcloudIcon from '@mui/icons-material/CloudQueue';
@@ -14,11 +14,18 @@ const socialLinks: { label: string; url: string; icon: ReactElement }[] = [
   // RA's own mark is just the letters, so text reads as RA and matches the outline icons
   { label: 'Resident Advisor', url: 'https://ra.co/dj/architech', icon: <span className="ra-icon" aria-hidden="true">RA</span> },
   { label: 'Elevator Music', url: 'https://www.youtube.com/@ElevatorMusicPT', icon: <YouTubeIcon /> },
-  { label: 'WhatsApp', url: `https://wa.me/${import.meta.env.VITE_WHATSAPP_NUMBER}`, icon: <WhatsAppIcon /> },
+  // url filled in after mount (see Hero), so the number stays out of the pre-rendered HTML
+  { label: 'WhatsApp', url: '', icon: <WhatsAppIcon /> },
 ];
 
 const Hero = () => {
   const [open, setOpen] = useState(false);
+  // The WhatsApp link is set only in the browser after hydration, so the phone number isn't in the pre-rendered HTML
+  const [whatsappUrl, setWhatsappUrl] = useState<string>();
+
+  useEffect(() => {
+    setWhatsappUrl(`https://wa.me/${import.meta.env.VITE_WHATSAPP_NUMBER}`);
+  }, []);
 
   return (
     <Box textAlign="center" sx={{ mb: 5 }}>
@@ -38,7 +45,7 @@ const Hero = () => {
               aria-label={s.label}
               size="large"
               component="a"
-              href={s.url}
+              href={s.label === 'WhatsApp' ? whatsappUrl : s.url}
               target="_blank"
               rel="noopener noreferrer"
               className="social-btn"

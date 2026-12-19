@@ -9,7 +9,7 @@ generated:
 
 # SEO fixes
 
-**State:** active · **Next step:** phase 2, pre-render the page to static HTML at build time
+**State:** active · **Next step:** Andrei reviews phase 2, confirms the Cloudflare build command (open questions); then phase 3 crawl basics
 
 ## Goal
 architech.pt ranks for "ArchiTech DJ Lisbon" and the artist's genres in Lisbon, and crawlers (Google, Bing, AI search) can read the whole page.
@@ -26,20 +26,74 @@ architech.pt ranks for "ArchiTech DJ Lisbon" and the artist's genres in Lisbon, 
 | `../../../../knowledge/conventions/code-style.md` | House style |
 
 ## Approach
-- Phase 1: images. Resize to 1600px on the long edge and encode as WebP (`cwebp`, already installed) with `scripts/convert-images.mjs`; logo as WebP with alpha; real favicon sizes.
-- Phase 2: pre-render the page to static HTML at build time.
-- Phase 3: crawl basics: `robots.txt`, `sitemap.xml`, canonical, 404 handling, www → apex redirect (Cloudflare, needs the user).
-- Phase 4: search signals: title, meta description, h1/h2, JSON-LD `Person` with `sameAs`, alt text.
-- Phase 5: copy: genre words, gigs and booking section (needs the user's input).
+- Phase 1: images as resized WebP (`scripts/convert-images.mjs`, `cwebp`), real favicon sizes.
+- Phase 2: first paint. Pre-render the page at build time (Vite SSR build + `renderToString`, Emotion styles extracted into the head, `hydrateRoot` on the client); intro overlay part of the pre-rendered HTML; self-hosted fonts.
+- Phase 3: crawl basics. Cloudflare Pages serves `index.html` for every path unless the build has a `404.html`, so adding one gives real 404s.
+- Phase 4: search signals: title, description, h1/h2, JSON-LD, alt text.
+- Phase 5: content (needs the artist's input).
+- Phase 6: performance extras.
+- Off-site: the artist's own list, tracked here so nothing gets lost.
 
 ## Progress
-- [x] Phase 1: images — 11 images 44.8 MB → 0.97 MB WebP (1600px photos, 900px logo), imports swapped, favicon 32px + Apple touch icon 180px; build passes, desktop and mobile screenshots checked
-- [ ] Phase 2: pre-rendering
-- [ ] Phase 3: crawl basics
-- [ ] Phase 4: search signals
-- [ ] Phase 5: copy
+Legend: V = visitors see it, I = invisible to visitors.
+
+### Phase 1: images
+- [x] I: 11 images 44.8 MB → 0.97 MB WebP (1600px photos, 900px logo), imports swapped; build passes, desktop and mobile screenshots checked
+- [x] I: favicon 32px + Apple touch icon 180px (was the 1 MB logo)
+
+### Phase 2: first paint
+- [x] I: SSR entry (`src/entry-server.tsx`) and `scripts/prerender.mjs` that fills `#root` in `dist/index.html`; `npm run build` runs both
+- [x] I: Emotion (MUI) styles extracted during the pre-render into the head (`@emotion/server`), so nothing shows unstyled
+- [x] I: `hydrateRoot` in `main.tsx`
+- [x] V: intro overlay in the pre-rendered HTML; logo fades in with CSS from the first paint; hold times count from page load; hidden for reduced motion and without JS
+- [x] I: fade-in sections visible without JS (`<noscript>` style, `!important` because it sits before the main stylesheet)
+- [x] I: hero photo and logo `fetchPriority="high"`, gallery images `"low"` (still eager)
+- [x] V: self-hosted Space Mono 400/700 and Bebas Neue in `public/fonts` (Latin + Latin Extended, 52 KB), `font-display: swap`, Space Mono 400/700 preloaded; Google Fonts `@import` gone
+- [x] Check: JS off shows the full page (same 1,647 characters as hydrated); no console or hydration errors; no Google font requests; slow 4G cold load (gzip, HTTP/1.1 locally): page revealed at 8 s vs 12 s live, intro logo visible from ~4–6 s vs black screen live
+
+### Phase 3: crawl basics
+- [ ] I: `public/robots.txt` with the sitemap line
+- [ ] I: `public/sitemap.xml`
+- [ ] I: `<link rel="canonical" href="https://architech.pt/">`
+- [ ] I: `404.html` so unknown paths return 404
+- [ ] I: 301 `www.architech.pt` → `architech.pt` (Cloudflare redirect rule, Andrei in the dashboard)
+
+### Phase 4: search signals
+- [ ] V: title with DJ, Lisbon and the chosen genres
+- [ ] V: meta description and Open Graph text with the chosen genres
+- [ ] V: one h1 naming ArchiTech, DJ, Lisbon
+- [ ] I: section titles as h2 (same look)
+- [ ] I: JSON-LD `Person` with `sameAs` (Instagram, SoundCloud, YouTube, RA, Elevator Music), `memberOf` Elevator Music, `homeLocation` Lisbon
+- [ ] I: descriptive alt text on photos and video thumbnails
+- [ ] V: footer with "Lisbon, Portugal" and the booking contact
+
+### Phase 5: content (needs Andrei)
+- [ ] V: chosen genre words woven into the landing text and bio
+- [ ] V: video titles with venue and city
+- [ ] V: gigs section (upcoming plus past venues) and I: `MusicEvent` data for upcoming gigs
+- [ ] V: booking line (clubs, festivals, private events in Lisbon and Portugal)
+- [ ] V: optional press kit section on the page instead of only the Drive link
+- [ ] I: optional `llms.txt` summary for AI tools
+
+### Phase 6: performance extras
+- [ ] I: trim the 671 KB JS bundle (check `react-phone-number-input`, lazy-load the booking modal and Vimeo player)
+- [ ] V: shorter intro hold (up to 3.2s today)
+- [ ] I: smaller grid images via `srcset`, lazy-load below the fold (eager by choice in `226fced`, revisit)
+- [ ] I: delete the original multi-MB photos once Andrei agrees
+
+### Off-site (Andrei)
+- [ ] I: Google Search Console and Bing Webmaster Tools, submit the sitemap, request indexing
+- [ ] V: RA: location Lisbon, genre words in the first lines, link to architech.pt
+- [ ] V: SoundCloud: display name ArchiTech, same bio, link; handle change if possible
+- [ ] V: YouTube and SoundCloud titles as `ArchiTech @ [Venue], Lisbon — [Genre] Set`
+- [ ] V: Instagram bio link to architech.pt
+- [ ] V: Elevator Music profile link text (`elevator-music/src/data/people.ts`)
+- [ ] V: Lisbon event guides (Shotgun, XCEED, blogs) linking back
+- [ ] Check the nightlifetokyo listing that reuses the bio; ask for removal or a link
 
 ## Tried and rejected
+- Intro logo fade gated on React's `onLoad` (`is-loaded` class) — with pre-rendering the overlay shows from the first paint, so visitors saw a black screen until JS loaded; replaced by a pure CSS fade
+- Intro hold timers counted from hydration — doubled the wait on slow connections; now counted from page load
 
 ## Decisions
 | Date | Decision | Why | By |
@@ -48,8 +102,12 @@ architech.pt ranks for "ArchiTech DJ Lisbon" and the artist's genres in Lisbon, 
 | 2026-12-19 | One 1600px size per photo for grid and lightbox | Smallest change that removes ~95% of the weight; `srcset` with a smaller grid size can come later | claude-code |
 | 2026-12-19 | Keep gallery images eager | Commit `226fced` made them eager on purpose; with small files it matters much less | claude-code |
 | 2026-12-19 | `og-image.jpg` stays JPEG | Some link-preview bots don't read WebP | claude-code |
+| 2026-12-19 | Full pre-render at build time, not a hand-written static fallback | One source of truth for the copy; Andrei agreed | Andrei |
+| 2026-12-19 | Fonts in `public/fonts` with fixed names | Lets `index.html` preload them without build-time hash lookups | claude-code |
+| 2026-12-19 | Logo stays 900px | Smaller would be soft on retina desktops during the intro; the slow-phone gain is small next to priorities | claude-code |
 
 ## Open questions
+- Cloudflare: is it Pages with build command `npm run build` (needed for the pre-render) and which Node version? `prerender.mjs` avoids `import.meta.dirname` so Node 18 works. Also confirms the `404.html` approach in phase 3 — needs: Andrei (dashboard)
 - Delete the original multi-MB photos from `src/assets/` once the WebP copies are approved? — needs: Andrei
 - Which 2–3 genres to target in title, h1 and JSON-LD (organic house, deep house, melodic or tribal techno)? — needs: Andrei
 - RA profile URL and whether there is a personal YouTube channel, for `sameAs` — needs: Andrei

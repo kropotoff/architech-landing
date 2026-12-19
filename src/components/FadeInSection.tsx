@@ -17,6 +17,7 @@ const FadeInSection = ({ children }: { children: ReactNode }) => {
   return (
     <div
       ref={ref}
+      className="fade-in-section"
       style={{
         opacity: visible ? 1 : 0,
         transform: visible ? 'none' : 'translateY(40px)',

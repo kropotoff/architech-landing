@@ -10,5 +10,6 @@ generated:
 # Log
 
 ## 2026-12-19
+- SEO phase 2: the build pre-renders the page (`src/entry-server.tsx`, `scripts/prerender.mjs`, MUI styles via `@emotion/server`) and the client hydrates; intro overlay works from the first paint (CSS fade, hold timed from page load), no-JS fallback styles; fonts self-hosted in `public/fonts`; image fetch priorities. Checked with JS off, slow 4G and for hydration errors.
 - Added `AGENTS.md`, `CLAUDE.md` shim and `tasks/seo-fixes/plan.md` on branch `feat/ak/seo-fixes`.
 - SEO phase 1: converted the site's photos and logo to WebP with `scripts/convert-images.mjs` (44.8 MB → 0.97 MB) and swapped the imports; favicon now `public/favicon-32.png` and `public/apple-touch-icon.png`. Originals left in `src/assets/` pending a decision.

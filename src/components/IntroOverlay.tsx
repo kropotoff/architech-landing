@@ -2,12 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 // Same asset as the hero logo, so the handoff at the end is seamless
 import logo from '../assets/architech_logo.webp';
 
+// Hold times count from page load, not from when React starts: the pre-rendered overlay is on screen from the first paint
 const MIN_HOLD_MS = 1400; // how long the big logo stays centred at minimum
 const MAX_HOLD_MS = 3200; // never block the page longer than this
 const SNAP_MS = 850;
-const LOGO_SHOW_MS = 900; // once the logo has loaded, let it be seen before it moves
+const LOGO_SHOW_MS = 900; // a logo that loads after React starts gets this long on screen before it moves
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+/** Resolves once the page has been open for the given time (performance.now() counts from navigation start). */
+const sleepUntilPageAge = (ms: number) => sleep(Math.max(0, ms - performance.now()));
 
 const waitForImage = (img: HTMLImageElement | null) =>
   new Promise<void>((resolve) => {
@@ -22,13 +26,17 @@ const shouldSkip = () =>
   window.scrollY > 0;
 
 const IntroOverlay = () => {
-  const [done, setDone] = useState(shouldSkip);
-  const [logoLoaded, setLogoLoaded] = useState(false);
+  // Starts visible on the server and in the browser alike, so the pre-rendered HTML opens on the intro
+  const [done, setDone] = useState(false);
   const overlayRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     if (done) return;
+    if (shouldSkip()) {
+      setDone(true);
+      return;
+    }
     let cancelled = false;
     document.body.classList.add('intro-active');
 
@@ -37,14 +45,19 @@ const IntroOverlay = () => {
       const heroLogo = document.querySelector<HTMLImageElement>('.hero-logo-overlay');
 
       // Hold the big logo until the hero is ready (or we've waited long enough)
+      // A logo already loaded has been on screen while the script downloaded
+      const isLogoAlreadyShown = logoRef.current?.complete ?? true;
+      const waitForLogoSeen = isLogoAlreadyShown
+        ? Promise.resolve()
+        : waitForImage(logoRef.current).then(() => sleep(LOGO_SHOW_MS));
       await Promise.race([
         Promise.all([
-          sleep(MIN_HOLD_MS),
-          waitForImage(logoRef.current).then(() => sleep(LOGO_SHOW_MS)),
+          sleepUntilPageAge(MIN_HOLD_MS),
+          waitForLogoSeen,
           waitForImage(heroImage),
           waitForImage(heroLogo),
         ]),
-        sleep(MAX_HOLD_MS),
+        sleepUntilPageAge(MAX_HOLD_MS),
       ]);
       if (cancelled) return;
       if (!logoRef.current || !overlayRef.current || !heroLogo) return finish();
@@ -91,8 +104,8 @@ const IntroOverlay = () => {
         ref={logoRef}
         src={logo}
         alt=""
-        className={`intro-logo${logoLoaded ? ' is-loaded' : ''}`}
-        onLoad={() => setLogoLoaded(true)}
+        className="intro-logo"
+        fetchPriority="high"
       />
     </div>
   );

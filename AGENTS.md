@@ -13,6 +13,8 @@ One-page site for ArchiTech, a Lisbon DJ and co-founder of Elevator Music, live 
 
 ## Working agreements
 - Build with `npm run build`; output goes to `dist/` (gitignored). `.env` holds `VITE_WHATSAPP_NUMBER` and is gitignored.
+- The build pre-renders the page: a second Vite build of `src/entry-server.tsx`, then `scripts/prerender.mjs` writes the HTML and MUI styles into `dist/index.html`, and `main.tsx` hydrates it. Components must render the same on the server and in the first browser render: read `window`, `document` or media queries only inside effects. Check with `npm run build`, then the page with JavaScript off and the console for hydration errors.
+- Fonts are self-hosted in `public/fonts` (`scripts/download-fonts.mjs`), declared at the top of `src/App.css` and preloaded in `index.html`.
 - Images in `src/assets/` are imported by components, so Vite bundles only what is imported. Large originals stay as source; the site imports the `.webp` copies.
 - Copy and tone for the bio follow the artist's own wording; don't add genres the artist doesn't play.
 
